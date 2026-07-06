@@ -1,0 +1,30 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Helper function to check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // User Profiles
+    match /users/{userId}/{allPaths=**} {
+      allow read, write: if isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Appointment Attachments / Images
+    match /appointments/{userId}/{allPaths=**} {
+      allow read, write: if isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Prescription Images
+    match /prescriptions/{userId}/{allPaths=**} {
+      allow read, write: if isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Doctors profile images (publicly readable if authenticated)
+    match /doctors/{doctorId}/{allPaths=**} {
+      allow read: if isAuthenticated();
+      allow write: if false; // Only admins
+    }
+  }
+}

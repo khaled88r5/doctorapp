@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if the user is accessing their own document
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // Users Collection
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Appointments Collection
+    // Assuming appointments have a 'userUid' field
+    match /appointments/{appointmentId} {
+      allow read, write: if isAuthenticated() && 
+        (resource == null || resource.data.userUid == request.auth.uid) &&
+        (request.resource == null || request.resource.data.userUid == request.auth.uid);
+    }
+
+    // Prescriptions Collection
+    match /prescriptions/{prescriptionId} {
+      allow read: if isAuthenticated() && resource.data.userUid == request.auth.uid;
+      // In a real app, only doctors should write prescriptions, 
+      // but for this demo users can write/sync them.
+      allow write: if isAuthenticated() && request.resource.data.userUid == request.auth.uid;
+    }
+
+    // Doctors Collection (Publicly readable for authenticated users)
+    match /doctors/{doctorId} {
+      allow read: if isAuthenticated();
+      // Only admins should write doctors. We deny it here for security.
+      allow write: if false; 
+    }
+  }
+}

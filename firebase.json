@@ -1,0 +1,29 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "doctorapp-medconnect",
+          "appId": "1:678642072547:android:ba0ba7c59ba55e8236bed6",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "doctorapp-medconnect",
+          "configurations": {
+            "android": "1:678642072547:android:ba0ba7c59ba55e8236bed6",
+            "ios": "1:678642072547:ios:21ab20dff23eef4336bed6",
+            "web": "1:678642072547:web:3a0cbd96f573fd4436bed6"
+          }
+        }
+      }
+    }
+  }
+}

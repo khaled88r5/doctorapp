@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "678642072547",
+    "project_id": "doctorapp-medconnect",
+    "storage_bucket": "doctorapp-medconnect.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:678642072547:android:ba0ba7c59ba55e8236bed6",
+        "android_client_info": {
+          "package_name": "com.example.doctorapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD2s7SUlS4iSmAKiau_inNBZ6Cm1bOgkqc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
